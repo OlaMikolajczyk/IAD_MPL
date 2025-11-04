@@ -12,11 +12,10 @@ Z = X.copy()
 def sigmoid(s):
     return 1.0 / (1.0 + np.exp(-s))
 
-def sigmoid_derivative_from_output(y):
+def sigmoid_derivative_from_output(y): 
     return y * (1 - y)
 
 def forward_pass(x, W1, W2, use_output_bias=True):
-    """Oblicza wyjście sieci dla jednego przykładu."""
     hidden = W1.dot(x)
     if use_output_bias:
         hidden_with_bias = np.concatenate([hidden, [1.0]])
